@@ -36,6 +36,9 @@ Retrato do sistema: [`ESTADO.md`](ESTADO.md). Status: ✅ resolvido · ⏳ em ab
 
 ## Registro cronológico
 
+- **29/11/2026**
+  - ✅ Corrida de 29/11/2026 ingerida: 4,11 km, trecho contínuo 2,72 km (melhor dos últimos 90 dias), 2% em Z4/Z5. Total: 28 corridas, 88,70 km.
+  - ✅ Status do treino virou "leve": semana com 19% em Z4/Z5.
 - **26/11/2026**
   - ✅ Corrida de 26/11/2026 ingerida: 4,02 km, trecho contínuo 2,02 km. Total: 27 corridas, 84,59 km.
   - ✅ Zonas de FC (`fc_zona_*_s`) conferidas contra a API: 0 divergências em 135 valores.
