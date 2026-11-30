@@ -282,44 +282,91 @@
     display: none;
   }
 
-  /* ---------- Meta Semanal (Segunda a Domingo dentro do Ciclo Atual) ---------- */
-  .meta-semanal-topo {
+  /* ---------- Meta Semanal Interativa (2 semanas com Drag & Drop) ---------- */
+  .meta-semanal-barra {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 8px 16px;
-    margin-bottom: 12px;
+    gap: 10px 16px;
+    background: var(--pagina);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
   }
-  .meta-semanal-resumo {
-    font-size: 0.875rem;
-    color: var(--tinta-2);
-    margin: 0;
+  .meta-paleta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
   }
-  .meta-semanal-resumo strong {
-    color: var(--tinta);
+  .meta-paleta-rotulo {
+    font-size: 0.75rem;
     font-weight: 700;
+    color: var(--tinta-2);
+    margin-right: 4px;
+  }
+  .meta-acoes {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .meta-btn-acao {
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: var(--superficie);
+    color: var(--tinta-2);
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+    padding: 5px 10px;
+    cursor: pointer;
+  }
+  .meta-btn-acao:hover {
+    color: var(--tinta);
+    background: var(--grade);
+  }
+  .bloco-semana-meta {
+    margin-bottom: 14px;
+  }
+  .bloco-semana-meta:last-child {
+    margin-bottom: 0;
+  }
+  .semana-meta-titulo {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--tinta-2);
+    margin: 0 0 6px;
   }
   .grade-semana-meta {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 10px;
+    gap: 8px;
   }
   .card-dia-meta {
     background: var(--pagina);
     border: 1px solid var(--borda);
     border-radius: 10px;
-    padding: 12px;
+    padding: 10px;
+    min-height: 122px;
     display: flex;
     flex-direction: column;
     gap: 6px;
+    transition: border-color 0.12s, background 0.12s, box-shadow 0.12s;
   }
-  .card-dia-meta.treino {
+  .card-dia-meta.tem-corrida {
     background: var(--superficie);
     border: 1.5px solid var(--destaque-azul);
   }
   .card-dia-meta.hoje {
     box-shadow: 0 0 0 2px #eb3b3b;
+  }
+  .card-dia-meta.alvo-drop {
+    border: 2px dashed var(--destaque-azul);
+    background: rgba(42, 120, 214, 0.08);
   }
   .dia-meta-cabecalho {
     display: flex;
@@ -327,7 +374,7 @@
     align-items: baseline;
     gap: 4px;
     border-bottom: 1px solid var(--grade);
-    padding-bottom: 6px;
+    padding-bottom: 5px;
   }
   .dia-meta-nome {
     font-size: 0.75rem;
@@ -337,7 +384,7 @@
     color: var(--tinta-2);
   }
   .dia-meta-data {
-    font-size: 0.8125rem;
+    font-size: 0.75rem;
     font-weight: 700;
     color: var(--tinta);
     font-variant-numeric: tabular-nums;
@@ -347,70 +394,121 @@
     color: #ffffff;
     padding: 1px 6px;
     border-radius: 999px;
+  }
+  .dia-meta-lista-chips {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+  }
+  .dia-meta-vazio {
+    margin: auto 0;
+    text-align: center;
     font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--tinta-muda);
+    padding: 8px 0;
+    user-select: none;
   }
-  .dia-meta-selo {
-    display: inline-block;
-    align-self: flex-start;
-    font-size: 0.6875rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    padding: 2px 8px;
-    border-radius: 999px;
+  .chip-treino {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 4px;
+    border-radius: 7px;
+    padding: 6px 8px;
+    font-size: 0.75rem;
+    line-height: 1.25;
+    cursor: grab;
+    user-select: none;
+    border: 1px solid transparent;
+    transition: transform 0.1s, opacity 0.15s;
   }
-  .dia-meta-selo.foco {
-    background: var(--pilula-positiva-fundo);
-    color: var(--pilula-positiva-tinta);
+  .chip-treino:active {
+    cursor: grabbing;
   }
-  .dia-meta-selo.ritmo {
+  .chip-treino.arrastando {
+    opacity: 0.45;
+  }
+  .chip-treino.selecionado-toque {
+    outline: 2px solid var(--tinta);
+    outline-offset: 1px;
+  }
+  .chip-treino.corrida {
     background: rgba(42, 120, 214, 0.14);
+    color: var(--tinta);
+    border-left: 3px solid var(--destaque-azul);
+  }
+  .chip-treino.perna {
+    background: var(--pilula-negativa-fundo);
+    color: var(--tinta);
+    border-left: 3px solid var(--serie-2);
+  }
+  .chip-treino.superior {
+    background: var(--superficie);
+    color: var(--tinta);
+    border: 1px solid var(--borda);
+    border-left: 3px solid var(--serie-3);
+  }
+  .chip-treino-corpo {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+    flex: 1;
+  }
+  .chip-treino-titulo {
+    font-weight: 700;
+    font-size: 0.75rem;
+    color: var(--tinta);
+    word-break: break-word;
+  }
+  .chip-treino-sub {
+    font-size: 0.6875rem;
+    color: var(--tinta-2);
+  }
+  .chip-treino-remover {
+    border: 0;
+    background: transparent;
+    color: var(--tinta-2);
+    font-size: 0.875rem;
+    line-height: 1;
+    padding: 0 2px;
+    cursor: pointer;
+    opacity: 0.6;
+  }
+  .chip-treino-remover:hover {
+    opacity: 1;
+    color: #eb3b3b;
+  }
+  .chip-paleta {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: grab;
+    user-select: none;
+  }
+  .chip-paleta.corrida {
+    background: rgba(42, 120, 214, 0.15);
     color: var(--destaque-azul);
   }
-  .dia-meta-selo.longo {
+  .chip-paleta.perna {
     background: var(--pilula-negativa-fundo);
     color: var(--pilula-negativa-tinta);
   }
-  .dia-meta-selo.descanso {
-    background: var(--pilula-neutra-fundo);
-    color: var(--pilula-neutra-tinta);
-  }
-  .dia-meta-titulo {
-    font-size: 0.9375rem;
-    font-weight: 800;
-    color: var(--tinta);
-    margin: 2px 0 0;
-    line-height: 1.25;
-  }
-  .dia-meta-bloco {
-    font-size: 0.75rem;
-    color: var(--tinta-2);
-    margin: 0;
-    line-height: 1.3;
-  }
-  .dia-meta-musculacao {
-    margin-top: auto;
-    padding-top: 8px;
-    border-top: 1px solid var(--grade);
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .dia-meta-musc-rotulo {
-    font-size: 0.625rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--tinta-2);
-  }
-  .dia-meta-musc-valor {
-    font-size: 0.8125rem;
-    font-weight: 700;
-    color: var(--tinta);
+  .chip-paleta.superior {
+    background: var(--pilula-positiva-fundo);
+    color: var(--pilula-positiva-tinta);
   }
   .dia-meta-feito {
+    margin-top: auto;
     padding-top: 4px;
-    font-size: 0.75rem;
+    border-top: 1px dashed var(--grade);
+    font-size: 0.72rem;
     font-weight: 700;
     color: var(--pilula-positiva-tinta);
   }
@@ -785,7 +883,13 @@
       </div>
 
       <div id="visao-ciclo-meta" class="visao-ciclo" role="tabpanel" aria-labelledby="btn-ciclo-meta" hidden>
-        <div class="grade-semana-meta" id="grade-semana-meta"></div>
+        <div class="meta-semanal-barra">
+          <div class="meta-paleta" id="meta-paleta" aria-label="Arraste novos treinos para os dias"></div>
+          <div class="meta-acoes">
+            <button type="button" class="meta-btn-acao" id="btn-resetar-meta" title="Voltar ao plano sugerido">Resetar plano</button>
+          </div>
+        </div>
+        <div id="container-duas-semanas-meta"></div>
       </div>
     </section>
 
@@ -1894,90 +1998,195 @@ function desenharCicloAtual() {
   desenharGraficoRaioXKm(corridasCiclo);
 }
 
-const PLANO_META_SEMANAL = [
-  {
-    diaSemana: "Seg",
-    dataIso: "2026-11-30",
-    dataCurta: "30/11",
-    treino: false,
-    selo: "Descanso",
-    classeSelo: "descanso",
-    titulo: null,
-    nota: null,
-    musculacao: "Costas / Bíceps",
-  },
-  {
-    diaSemana: "Ter",
-    dataIso: "2026-12-01",
-    dataCurta: "01/12",
-    treino: true,
-    selo: "Corrida",
-    classeSelo: "foco",
-    titulo: "4,2 a 4,4 km · 3 km contínuo",
-    nota: "1 pausa (1m30s) após 3 km @ 6:30/km",
-    musculacao: "Peito / Tríceps",
-  },
-  {
-    diaSemana: "Qua",
-    dataIso: "2026-12-02",
-    dataCurta: "02/12",
-    treino: false,
-    selo: "Descanso",
-    classeSelo: "descanso",
-    titulo: null,
-    nota: null,
-    musculacao: "Perna / Ombro",
-  },
-  {
-    diaSemana: "Qui",
-    dataIso: "2026-12-03",
-    dataCurta: "03/12",
-    treino: true,
-    selo: "Ritmo",
-    classeSelo: "ritmo",
-    titulo: "3,5 km · 2x 1,75 km",
-    nota: "Pace 6:05–6:10/km (1m30s pausa)",
-    musculacao: "Costas / Bíceps",
-  },
-  {
-    diaSemana: "Sex",
-    dataIso: "2026-12-04",
-    dataCurta: "04/12",
-    treino: false,
-    selo: "Descanso",
-    classeSelo: "descanso",
-    titulo: null,
-    nota: null,
-    musculacao: "Peito / Bíceps",
-  },
-  {
-    diaSemana: "Sáb",
-    dataIso: "2026-12-05",
-    dataCurta: "05/12",
-    treino: true,
-    selo: "Longo (Sáb ou Dom)",
-    classeSelo: "longo",
-    titulo: "4,5 a 4,7 km · 3,5 km contínuo",
-    nota: "1 pausa (1m15s) + 1 km forte",
-    musculacao: "Perna / Ombro (Sáb/Dom)",
-  },
-  {
-    diaSemana: "Dom",
-    dataIso: "2026-12-06",
-    dataCurta: "06/12",
-    treino: true,
-    selo: "Longo (Sáb ou Dom)",
-    classeSelo: "longo",
-    titulo: "4,5 a 4,7 km · 3,5 km contínuo",
-    nota: "Descanso se correu no Sáb",
-    musculacao: "Perna / Ombro (Sáb/Dom)",
-  },
+const CHAVE_STORAGE_META_2S = "corrida_meta_2semanas_v1";
+
+const MODELOS_PALETA_META = [
+  { categoria: "corrida", titulo: "Corrida · 3 km contínuo", sub: "4,2 a 4,4 km (1 pausa)" },
+  { categoria: "corrida", titulo: "Ritmo · 3,5 km", sub: "2x 1,75 km @ 6:05/km" },
+  { categoria: "corrida", titulo: "Longo · 3,5 km contínuo", sub: "4,5 a 4,7 km (1 pausa)" },
+  { categoria: "corrida", titulo: "Corrida · 4 km contínuo", sub: "4,8 a 5,0 km (1 pausa)" },
+  { categoria: "perna", titulo: "Perna / Ombro", sub: "Musculação" },
+  { categoria: "superior", titulo: "Costas / Bíceps", sub: "Musculação" },
+  { categoria: "superior", titulo: "Peito / Tríceps", sub: "Musculação" },
+  { categoria: "superior", titulo: "Peito / Bíceps", sub: "Musculação" },
 ];
 
+const DIAS_DUAS_SEMANAS = [
+  // Semana 1: 30/11 a 06/12
+  { semana: 1, diaSemana: "Seg", dataIso: "2026-11-30", dataCurta: "30/11" },
+  { semana: 1, diaSemana: "Ter", dataIso: "2026-12-01", dataCurta: "01/12" },
+  { semana: 1, diaSemana: "Qua", dataIso: "2026-12-02", dataCurta: "02/12" },
+  { semana: 1, diaSemana: "Qui", dataIso: "2026-12-03", dataCurta: "03/12" },
+  { semana: 1, diaSemana: "Sex", dataIso: "2026-12-04", dataCurta: "04/12" },
+  { semana: 1, diaSemana: "Sáb", dataIso: "2026-12-05", dataCurta: "05/12" },
+  { semana: 1, diaSemana: "Dom", dataIso: "2026-12-06", dataCurta: "06/12" },
+  // Semana 2: 07/12 a 13/12
+  { semana: 2, diaSemana: "Seg", dataIso: "2026-12-07", dataCurta: "07/12" },
+  { semana: 2, diaSemana: "Ter", dataIso: "2026-12-08", dataCurta: "08/12" },
+  { semana: 2, diaSemana: "Qua", dataIso: "2026-12-09", dataCurta: "09/12" },
+  { semana: 2, diaSemana: "Qui", dataIso: "2026-12-10", dataCurta: "10/12" },
+  { semana: 2, diaSemana: "Sex", dataIso: "2026-12-11", dataCurta: "11/12" },
+  { semana: 2, diaSemana: "Sáb", dataIso: "2026-12-12", dataCurta: "12/12" },
+  { semana: 2, diaSemana: "Dom", dataIso: "2026-12-13", dataCurta: "13/12" },
+];
+
+function criarPlanoPadraoDuasSemanas() {
+  return {
+    // Semana 1 (30/11 a 06/12)
+    "2026-11-30": [
+      { id: "s1-seg-m", categoria: "superior", titulo: "Costas / Bíceps", sub: "Musculação" },
+    ],
+    "2026-12-01": [
+      { id: "s1-ter-c", categoria: "corrida", titulo: "4,2–4,4 km · 3 km contínuo", sub: "1 pausa após 3 km @ 6:30/km" },
+      { id: "s1-ter-m", categoria: "superior", titulo: "Peito / Tríceps", sub: "Musculação" },
+    ],
+    "2026-12-02": [
+      { id: "s1-qua-m", categoria: "perna", titulo: "Perna / Ombro", sub: "Musculação" },
+    ],
+    "2026-12-03": [
+      { id: "s1-qui-c", categoria: "corrida", titulo: "3,5 km · 2x 1,75 km", sub: "Ritmo @ 6:05–6:10/km" },
+      { id: "s1-qui-m", categoria: "superior", titulo: "Costas / Bíceps", sub: "Musculação" },
+    ],
+    "2026-12-04": [
+      { id: "s1-sex-m", categoria: "superior", titulo: "Peito / Bíceps", sub: "Musculação" },
+    ],
+    "2026-12-05": [
+      { id: "s1-sab-c", categoria: "corrida", titulo: "4,5–4,7 km · 3,5 km contínuo", sub: "Longo · 1 pausa + 1 km forte" },
+    ],
+    "2026-12-06": [],
+
+    // Semana 2 (07/12 a 13/12)
+    "2026-12-07": [
+      { id: "s2-seg-m", categoria: "perna", titulo: "Perna / Ombro", sub: "Musculação" },
+    ],
+    "2026-12-08": [
+      { id: "s2-ter-c", categoria: "corrida", titulo: "4,5 km · 3,5 km contínuo", sub: "1 pausa após 3,5 km @ 6:30/km" },
+      { id: "s2-ter-m", categoria: "superior", titulo: "Costas / Bíceps", sub: "Musculação" },
+    ],
+    "2026-12-09": [
+      { id: "s2-qua-m", categoria: "superior", titulo: "Peito / Tríceps", sub: "Musculação" },
+    ],
+    "2026-12-10": [
+      { id: "s2-qui-c", categoria: "corrida", titulo: "3,8 km · 2x 1,9 km", sub: "Ritmo @ 6:05/km" },
+      { id: "s2-qui-m", categoria: "superior", titulo: "Costas / Bíceps", sub: "Musculação" },
+    ],
+    "2026-12-11": [
+      { id: "s2-sex-m", categoria: "superior", titulo: "Peito / Bíceps", sub: "Musculação" },
+    ],
+    "2026-12-12": [
+      { id: "s2-sab-c", categoria: "corrida", titulo: "4,8–5,0 km · 4,0 km contínuo", sub: "Longo · 1 pausa + final forte" },
+    ],
+    "2026-12-13": [],
+  };
+}
+
+let estadoPlanoMeta = carregarPlanoMeta();
+let itemArrastado = null; // { origemDataIso: string|null, idItem?: string, modelo?: object }
+let itemSelecionadoToque = null; // suporte a clique/toque para mover no celular ou sem arrastar
+
+function carregarPlanoMeta() {
+  try {
+    const salvo = localStorage.getItem(CHAVE_STORAGE_META_2S);
+    if (salvo) {
+      const obj = JSON.parse(salvo);
+      if (obj && typeof obj === "object") return obj;
+    }
+  } catch (e) {
+    // fallback para padrão
+  }
+  return criarPlanoPadraoDuasSemanas();
+}
+
+function salvarPlanoMeta() {
+  try {
+    localStorage.setItem(CHAVE_STORAGE_META_2S, JSON.stringify(estadoPlanoMeta));
+  } catch (e) {
+    // ignora caso storage esteja bloqueado
+  }
+}
+
+function gerarIdChip() {
+  return "chip-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7);
+}
+
+function moverOuAdicionarItemNoDia(destinoDataIso) {
+  if (!itemArrastado) return;
+  if (!estadoPlanoMeta[destinoDataIso]) estadoPlanoMeta[destinoDataIso] = [];
+
+  if (itemArrastado.origemDataIso) {
+    const listaOrigem = estadoPlanoMeta[itemArrastado.origemDataIso] || [];
+    const idx = listaOrigem.findIndex((x) => x.id === itemArrastado.idItem);
+    if (idx !== -1) {
+      const [removido] = listaOrigem.splice(idx, 1);
+      estadoPlanoMeta[destinoDataIso].push(removido);
+    }
+  } else if (itemArrastado.modelo) {
+    estadoPlanoMeta[destinoDataIso].push({
+      id: gerarIdChip(),
+      categoria: itemArrastado.modelo.categoria,
+      titulo: itemArrastado.modelo.titulo,
+      sub: itemArrastado.modelo.sub,
+    });
+  }
+
+  itemArrastado = null;
+  itemSelecionadoToque = null;
+  salvarPlanoMeta();
+  desenharMetaSemanal();
+}
+
+function removerChipDoDia(dataIso, idChip) {
+  const lista = estadoPlanoMeta[dataIso] || [];
+  estadoPlanoMeta[dataIso] = lista.filter((x) => x.id !== idChip);
+  if (itemSelecionadoToque && itemSelecionadoToque.idItem === idChip) {
+    itemSelecionadoToque = null;
+  }
+  salvarPlanoMeta();
+  desenharMetaSemanal();
+}
+
+function editarTextoChip(dataIso, idChip) {
+  const lista = estadoPlanoMeta[dataIso] || [];
+  const item = lista.find((x) => x.id === idChip);
+  if (!item) return;
+  const novoTitulo = window.prompt("Editar título do treino:", item.titulo);
+  if (novoTitulo === null) return;
+  const limpo = novoTitulo.trim();
+  if (limpo) item.titulo = limpo;
+  const novoSub = window.prompt("Editar detalhe/ritmo (deixe vazio se não quiser):", item.sub || "");
+  if (novoSub !== null) item.sub = novoSub.trim();
+  salvarPlanoMeta();
+  desenharMetaSemanal();
+}
+
+function desenharPaletaMeta() {
+  const paleta = document.getElementById("meta-paleta");
+  if (!paleta) return;
+  paleta.textContent = "";
+  paleta.appendChild(criarElemento("span", "meta-paleta-rotulo", "Arraste (ou clique num card e depois no dia) · Duplo-clique edita:"));
+
+  for (const mod of MODELOS_PALETA_META) {
+    const chip = criarElemento("span", "chip-paleta " + mod.categoria, "+ " + mod.titulo);
+    chip.draggable = true;
+    chip.title = "Arraste para qualquer dia ou clique para selecionar e soltar num dia";
+    chip.addEventListener("dragstart", (ev) => {
+      itemArrastado = { origemDataIso: null, modelo: mod };
+      ev.dataTransfer.effectAllowed = "copy";
+      ev.dataTransfer.setData("text/plain", mod.titulo);
+    });
+    chip.addEventListener("click", () => {
+      itemSelecionadoToque = { origemDataIso: null, modelo: mod };
+      desenharMetaSemanal();
+    });
+    paleta.appendChild(chip);
+  }
+}
+
 function desenharMetaSemanal() {
-  const grade = document.getElementById("grade-semana-meta");
-  if (!grade) return;
-  grade.textContent = "";
+  desenharPaletaMeta();
+  const container = document.getElementById("container-duas-semanas-meta");
+  if (!container) return;
+  container.textContent = "";
   const hojeIso = obterDataHojeReferencia();
 
   const corridasPorData = new Map();
@@ -1985,53 +2194,149 @@ function desenharMetaSemanal() {
     corridasPorData.set(c.data_local, c);
   }
 
-  for (const dia of PLANO_META_SEMANAL) {
-    const ehHoje = dia.dataIso === hojeIso;
-    const classes = ["card-dia-meta"];
-    if (dia.treino) classes.push("treino");
-    if (ehHoje) classes.push("hoje");
+  const semanas = [
+    { numero: 1, rotulo: "Semana 1 · 30/11 a 06/12/2026" },
+    { numero: 2, rotulo: "Semana 2 · 07/12 a 13/12/2026" },
+  ];
 
-    const card = criarElemento("div", classes.join(" "));
-    const cab = criarElemento("div", "dia-meta-cabecalho");
-    cab.appendChild(criarElemento("span", "dia-meta-nome", dia.diaSemana));
-    cab.appendChild(
-      criarElemento(
-        "span",
-        "dia-meta-data" + (ehHoje ? " hoje-badge" : ""),
-        dia.dataCurta,
-      ),
-    );
-    card.appendChild(cab);
+  for (const sem of semanas) {
+    const blocoSem = criarElemento("div", "bloco-semana-meta");
+    blocoSem.appendChild(criarElemento("p", "semana-meta-titulo", sem.rotulo));
 
-    card.appendChild(criarElemento("span", "dia-meta-selo " + dia.classeSelo, dia.selo));
-    if (dia.titulo) {
-      card.appendChild(criarElemento("p", "dia-meta-titulo", dia.titulo));
-    }
-    if (dia.nota) {
-      card.appendChild(criarElemento("p", "dia-meta-bloco", dia.nota));
-    }
+    const grade = criarElemento("div", "grade-semana-meta");
+    const diasDaSemana = DIAS_DUAS_SEMANAS.filter((d) => d.semana === sem.numero);
 
-    const corridaFeita = corridasPorData.get(dia.dataIso);
-    if (corridaFeita) {
-      card.appendChild(
+    for (const dia of diasDaSemana) {
+      const itensDia = estadoPlanoMeta[dia.dataIso] || [];
+      const temCorrida = itensDia.some((x) => x.categoria === "corrida");
+      const ehHoje = dia.dataIso === hojeIso;
+
+      const classes = ["card-dia-meta"];
+      if (temCorrida) classes.push("tem-corrida");
+      if (ehHoje) classes.push("hoje");
+
+      const card = criarElemento("div", classes.join(" "));
+      card.dataset.dataIso = dia.dataIso;
+
+      // Eventos de Drop no card do dia
+      card.addEventListener("dragover", (ev) => {
+        ev.preventDefault();
+        card.classList.add("alvo-drop");
+      });
+      card.addEventListener("dragleave", () => {
+        card.classList.remove("alvo-drop");
+      });
+      card.addEventListener("drop", (ev) => {
+        ev.preventDefault();
+        card.classList.remove("alvo-drop");
+        moverOuAdicionarItemNoDia(dia.dataIso);
+      });
+
+      // Suporte a clique/toque para soltar item selecionado
+      card.addEventListener("click", (ev) => {
+        if (itemSelecionadoToque && ev.target.closest(".chip-treino-remover") === null) {
+          itemArrastado = itemSelecionadoToque;
+          moverOuAdicionarItemNoDia(dia.dataIso);
+        }
+      });
+
+      const cab = criarElemento("div", "dia-meta-cabecalho");
+      cab.appendChild(criarElemento("span", "dia-meta-nome", dia.diaSemana));
+      cab.appendChild(
         criarElemento(
-          "div",
-          "dia-meta-feito",
-          "✓ " + formatarKm(corridaFeita.distancia_total_m) + " km (" + formatarPace(corridaFeita.pace_correndo_min_km) + "/km)",
+          "span",
+          "dia-meta-data" + (ehHoje ? " hoje-badge" : ""),
+          dia.dataCurta,
         ),
       );
+      card.appendChild(cab);
+
+      const listaChips = criarElemento("div", "dia-meta-lista-chips");
+      if (itensDia.length === 0) {
+        listaChips.appendChild(criarElemento("div", "dia-meta-vazio", "Descanso"));
+      } else {
+        for (const item of itensDia) {
+          const selecionado = itemSelecionadoToque && itemSelecionadoToque.idItem === item.id;
+          const chip = criarElemento(
+            "div",
+            "chip-treino " + item.categoria + (selecionado ? " selecionado-toque" : ""),
+          );
+          chip.draggable = true;
+          chip.title = "Arraste para outro dia · Duplo-clique para editar texto";
+
+          chip.addEventListener("dragstart", (ev) => {
+            itemArrastado = { origemDataIso: dia.dataIso, idItem: item.id };
+            chip.classList.add("arrastando");
+            ev.dataTransfer.effectAllowed = "move";
+            ev.dataTransfer.setData("text/plain", item.id);
+          });
+          chip.addEventListener("dragend", () => {
+            chip.classList.remove("arrastando");
+          });
+          chip.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            if (itemSelecionadoToque && itemSelecionadoToque.idItem === item.id) {
+              itemSelecionadoToque = null;
+            } else if (itemSelecionadoToque) {
+              itemArrastado = itemSelecionadoToque;
+              moverOuAdicionarItemNoDia(dia.dataIso);
+              return;
+            } else {
+              itemSelecionadoToque = { origemDataIso: dia.dataIso, idItem: item.id };
+            }
+            desenharMetaSemanal();
+          });
+          chip.addEventListener("dblclick", (ev) => {
+            ev.stopPropagation();
+            editarTextoChip(dia.dataIso, item.id);
+          });
+
+          const corpo = criarElemento("div", "chip-treino-corpo");
+          corpo.appendChild(criarElemento("span", "chip-treino-titulo", item.titulo));
+          if (item.sub) {
+            corpo.appendChild(criarElemento("span", "chip-treino-sub", item.sub));
+          }
+          chip.appendChild(corpo);
+
+          const btnRem = criarElemento("button", "chip-treino-remover", "×");
+          btnRem.type = "button";
+          btnRem.title = "Remover deste dia";
+          btnRem.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            removerChipDoDia(dia.dataIso, item.id);
+          });
+          chip.appendChild(btnRem);
+
+          listaChips.appendChild(chip);
+        }
+      }
+      card.appendChild(listaChips);
+
+      const corridaFeita = corridasPorData.get(dia.dataIso);
+      if (corridaFeita) {
+        card.appendChild(
+          criarElemento(
+            "div",
+            "dia-meta-feito",
+            "✓ " + formatarKm(corridaFeita.distancia_total_m) + " km (" + formatarPace(corridaFeita.pace_correndo_min_km) + "/km)",
+          ),
+        );
+      }
+
+      grade.appendChild(card);
     }
 
-    if (dia.musculacao) {
-      const blocoMusc = criarElemento("div", "dia-meta-musculacao");
-      blocoMusc.appendChild(criarElemento("span", "dia-meta-musc-rotulo", "Musculação"));
-      blocoMusc.appendChild(criarElemento("span", "dia-meta-musc-valor", dia.musculacao));
-      card.appendChild(blocoMusc);
-    }
-
-    grade.appendChild(card);
+    blocoSem.appendChild(grade);
+    container.appendChild(blocoSem);
   }
 }
+
+document.getElementById("btn-resetar-meta").addEventListener("click", () => {
+  estadoPlanoMeta = criarPlanoPadraoDuasSemanas();
+  itemSelecionadoToque = null;
+  salvarPlanoMeta();
+  desenharMetaSemanal();
+});
 
 document.getElementById("btn-ciclo-geral").addEventListener("click", () => {
   document.getElementById("btn-ciclo-geral").setAttribute("aria-selected", "true");
