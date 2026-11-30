@@ -2016,17 +2016,16 @@ function desenharCicloAtual() {
   desenharGraficoRaioXKm(corridasCiclo);
 }
 
-const CHAVE_STORAGE_META_2S = "corrida_meta_2semanas_v1";
+const CHAVE_STORAGE_META_2S = "corrida_meta_2semanas_v2";
 
 const MODELOS_PALETA_META = [
   { categoria: "corrida", titulo: "Corrida · 3 km contínuo", sub: "4,2 a 4,4 km (1 pausa)" },
   { categoria: "corrida", titulo: "Ritmo · 3,5 km", sub: "2x 1,75 km @ 6:05/km" },
   { categoria: "corrida", titulo: "Longo · 3,5 km contínuo", sub: "4,5 a 4,7 km (1 pausa)" },
   { categoria: "corrida", titulo: "Corrida · 4 km contínuo", sub: "4,8 a 5,0 km (1 pausa)" },
-  { categoria: "perna", titulo: "Perna / Ombro", sub: "Musculação" },
-  { categoria: "superior", titulo: "Costas / Bíceps", sub: "Musculação" },
-  { categoria: "superior", titulo: "Peito / Tríceps", sub: "Musculação" },
-  { categoria: "superior", titulo: "Peito / Bíceps", sub: "Musculação" },
+  { categoria: "perna", titulo: "Perna", sub: "" },
+  { categoria: "superior", titulo: "Costas", sub: "" },
+  { categoria: "superior", titulo: "Peito", sub: "" },
 ];
 
 const DIAS_DUAS_SEMANAS = [
@@ -2052,21 +2051,21 @@ function criarPlanoPadraoDuasSemanas() {
   return {
     // Semana 1 (30/11 a 06/12)
     "2026-11-30": [
-      { id: "s1-seg-m", categoria: "superior", titulo: "Costas / Bíceps", sub: "Musculação" },
+      { id: "s1-seg-m", categoria: "superior", titulo: "Costas", sub: "" },
     ],
     "2026-12-01": [
       { id: "s1-ter-c", categoria: "corrida", titulo: "4,2–4,4 km · 3 km contínuo", sub: "1 pausa após 3 km @ 6:30/km" },
-      { id: "s1-ter-m", categoria: "superior", titulo: "Peito / Tríceps", sub: "Musculação" },
+      { id: "s1-ter-m", categoria: "superior", titulo: "Peito", sub: "" },
     ],
     "2026-12-02": [
-      { id: "s1-qua-m", categoria: "perna", titulo: "Perna / Ombro", sub: "Musculação" },
+      { id: "s1-qua-m", categoria: "perna", titulo: "Perna", sub: "" },
     ],
     "2026-12-03": [
       { id: "s1-qui-c", categoria: "corrida", titulo: "3,5 km · 2x 1,75 km", sub: "Ritmo @ 6:05–6:10/km" },
-      { id: "s1-qui-m", categoria: "superior", titulo: "Costas / Bíceps", sub: "Musculação" },
+      { id: "s1-qui-m", categoria: "superior", titulo: "Costas", sub: "" },
     ],
     "2026-12-04": [
-      { id: "s1-sex-m", categoria: "superior", titulo: "Peito / Bíceps", sub: "Musculação" },
+      { id: "s1-sex-m", categoria: "superior", titulo: "Peito", sub: "" },
     ],
     "2026-12-05": [
       { id: "s1-sab-c", categoria: "corrida", titulo: "4,5–4,7 km · 3,5 km contínuo", sub: "Longo · 1 pausa + 1 km forte" },
@@ -2075,21 +2074,21 @@ function criarPlanoPadraoDuasSemanas() {
 
     // Semana 2 (07/12 a 13/12)
     "2026-12-07": [
-      { id: "s2-seg-m", categoria: "perna", titulo: "Perna / Ombro", sub: "Musculação" },
+      { id: "s2-seg-m", categoria: "perna", titulo: "Perna", sub: "" },
     ],
     "2026-12-08": [
       { id: "s2-ter-c", categoria: "corrida", titulo: "4,5 km · 3,5 km contínuo", sub: "1 pausa após 3,5 km @ 6:30/km" },
-      { id: "s2-ter-m", categoria: "superior", titulo: "Costas / Bíceps", sub: "Musculação" },
+      { id: "s2-ter-m", categoria: "superior", titulo: "Costas", sub: "" },
     ],
     "2026-12-09": [
-      { id: "s2-qua-m", categoria: "superior", titulo: "Peito / Tríceps", sub: "Musculação" },
+      { id: "s2-qua-m", categoria: "superior", titulo: "Peito", sub: "" },
     ],
     "2026-12-10": [
       { id: "s2-qui-c", categoria: "corrida", titulo: "3,8 km · 2x 1,9 km", sub: "Ritmo @ 6:05/km" },
-      { id: "s2-qui-m", categoria: "superior", titulo: "Costas / Bíceps", sub: "Musculação" },
+      { id: "s2-qui-m", categoria: "superior", titulo: "Costas", sub: "" },
     ],
     "2026-12-11": [
-      { id: "s2-sex-m", categoria: "superior", titulo: "Peito / Bíceps", sub: "Musculação" },
+      { id: "s2-sex-m", categoria: "superior", titulo: "Peito", sub: "" },
     ],
     "2026-12-12": [
       { id: "s2-sab-c", categoria: "corrida", titulo: "4,8–5,0 km · 4,0 km contínuo", sub: "Longo · 1 pausa + final forte" },
