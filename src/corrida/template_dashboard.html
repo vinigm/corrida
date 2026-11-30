@@ -399,7 +399,14 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
-    min-height: 62px;
+  }
+  .dia-meta-secao.secao-corrida {
+    flex: 1 1 auto;
+    min-height: 92px;
+  }
+  .dia-meta-secao.secao-musculacao {
+    flex: 0 0 auto;
+    min-height: 54px;
   }
   .dia-meta-secao-rotulo {
     font-size: 0.625rem;
@@ -2326,7 +2333,7 @@ function desenharMetaSemanal() {
       card.appendChild(cab);
 
       // Seção 1: Corrida
-      const secaoCorrida = criarElemento("div", "dia-meta-secao");
+      const secaoCorrida = criarElemento("div", "dia-meta-secao secao-corrida");
       secaoCorrida.appendChild(criarElemento("p", "dia-meta-secao-rotulo", "Corrida:"));
       const listaCorrida = criarElemento("div", "dia-meta-lista-chips");
       if (itensCorrida.length === 0) {
@@ -2343,7 +2350,7 @@ function desenharMetaSemanal() {
       card.appendChild(criarElemento("hr", "dia-meta-divisor"));
 
       // Seção 2: Musculação
-      const secaoMusc = criarElemento("div", "dia-meta-secao");
+      const secaoMusc = criarElemento("div", "dia-meta-secao secao-musculacao");
       secaoMusc.appendChild(criarElemento("p", "dia-meta-secao-rotulo", "Musculação:"));
       const listaMusc = criarElemento("div", "dia-meta-lista-chips");
       if (itensMusculacao.length === 0) {
