@@ -408,6 +408,10 @@
     flex: 0 0 auto;
     min-height: 54px;
   }
+  .dia-meta-secao.secao-trabalho {
+    flex: 0 0 auto;
+    min-height: 50px;
+  }
   .dia-meta-secao-rotulo {
     font-size: 0.625rem;
     font-weight: 700;
@@ -475,6 +479,12 @@
     border: 1px solid var(--borda);
     border-left: 3px solid var(--serie-3);
   }
+  .chip-treino.trabalho {
+    background: rgba(139, 92, 246, 0.14);
+    color: var(--tinta);
+    border: 1px solid var(--borda);
+    border-left: 3px solid #7c3aed;
+  }
   .chip-treino-corpo {
     display: flex;
     flex-direction: column;
@@ -528,6 +538,18 @@
   .chip-paleta.superior {
     background: var(--pilula-positiva-fundo);
     color: var(--pilula-positiva-tinta);
+  }
+  .chip-paleta.trabalho {
+    background: rgba(139, 92, 246, 0.16);
+    color: #6d28d9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .chip-paleta.trabalho {
+      color: #c4b5fd;
+    }
+  }
+  :root[data-theme="dark"] .chip-paleta.trabalho {
+    color: #c4b5fd;
   }
   .dia-meta-feito {
     margin-top: auto;
@@ -2033,6 +2055,7 @@ const MODELOS_PALETA_META = [
   { categoria: "perna", titulo: "Perna", sub: "" },
   { categoria: "superior", titulo: "Costas", sub: "" },
   { categoria: "superior", titulo: "Peito", sub: "" },
+  { categoria: "trabalho", titulo: "Presencial", sub: "" },
 ];
 
 const DIAS_DUAS_SEMANAS = [
@@ -2288,7 +2311,8 @@ function desenharMetaSemanal() {
     for (const dia of diasDaSemana) {
       const itensDia = estadoPlanoMeta[dia.dataIso] || [];
       const itensCorrida = itensDia.filter((x) => x.categoria === "corrida");
-      const itensMusculacao = itensDia.filter((x) => x.categoria !== "corrida");
+      const itensMusculacao = itensDia.filter((x) => x.categoria === "perna" || x.categoria === "superior");
+      const itensTrabalho = itensDia.filter((x) => x.categoria === "trabalho");
       const temCorrida = itensCorrida.length > 0;
       const ehHoje = dia.dataIso === hojeIso;
 
@@ -2362,6 +2386,24 @@ function desenharMetaSemanal() {
       }
       secaoMusc.appendChild(listaMusc);
       card.appendChild(secaoMusc);
+
+      // Divisor horizontal 2
+      card.appendChild(criarElemento("hr", "dia-meta-divisor"));
+
+      // Seção 3: Trabalho
+      const secaoTrab = criarElemento("div", "dia-meta-secao secao-trabalho");
+      secaoTrab.appendChild(criarElemento("p", "dia-meta-secao-rotulo", "Trabalho:"));
+      const listaTrab = criarElemento("div", "dia-meta-lista-chips");
+      if (itensTrabalho.length === 0) {
+        const ehFimDeSemana = dia.diaSemana === "Sáb" || dia.diaSemana === "Dom";
+        listaTrab.appendChild(criarElemento("div", "dia-meta-vazio", ehFimDeSemana ? "Folga" : "Home office"));
+      } else {
+        for (const item of itensTrabalho) {
+          listaTrab.appendChild(criarChipElemento(dia.dataIso, item));
+        }
+      }
+      secaoTrab.appendChild(listaTrab);
+      card.appendChild(secaoTrab);
 
       const corridaFeita = corridasPorData.get(dia.dataIso);
       if (corridaFeita) {
