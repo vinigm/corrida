@@ -376,26 +376,40 @@
     color: var(--pilula-neutra-tinta);
   }
   .dia-meta-titulo {
-    font-size: 0.84375rem;
-    font-weight: 700;
+    font-size: 0.9375rem;
+    font-weight: 800;
     color: var(--tinta);
-    margin: 0;
-    line-height: 1.3;
+    margin: 2px 0 0;
+    line-height: 1.25;
   }
   .dia-meta-bloco {
     font-size: 0.75rem;
     color: var(--tinta-2);
     margin: 0;
-    line-height: 1.35;
+    line-height: 1.3;
   }
-  .dia-meta-bloco strong {
+  .dia-meta-musculacao {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid var(--grade);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .dia-meta-musc-rotulo {
+    font-size: 0.625rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--tinta-2);
+  }
+  .dia-meta-musc-valor {
+    font-size: 0.8125rem;
+    font-weight: 700;
     color: var(--tinta);
-    font-weight: 600;
   }
   .dia-meta-feito {
-    margin-top: auto;
-    padding-top: 6px;
-    border-top: 1px dashed var(--grade);
+    padding-top: 4px;
     font-size: 0.75rem;
     font-weight: 700;
     color: var(--pilula-positiva-tinta);
@@ -771,9 +785,6 @@
       </div>
 
       <div id="visao-ciclo-meta" class="visao-ciclo" role="tabpanel" aria-labelledby="btn-ciclo-meta" hidden>
-        <div class="meta-semanal-topo">
-          <p class="meta-semanal-resumo"><strong>Semana de 30/11 a 06/12/2026</strong> · 3 treinos planejados (12,2 a 12,6 km na semana) · Objetivo Parte 1: <strong>5 km contínuos @ ≤ 6:00/km</strong></p>
-        </div>
         <div class="grade-semana-meta" id="grade-semana-meta"></div>
       </div>
     </section>
@@ -1885,81 +1896,81 @@ function desenharCicloAtual() {
 
 const PLANO_META_SEMANAL = [
   {
-    diaSemana: "Segunda",
+    diaSemana: "Seg",
     dataIso: "2026-11-30",
     dataCurta: "30/11",
     treino: false,
     selo: "Descanso",
     classeSelo: "descanso",
-    titulo: "Recuperação pós-recorde (4,11 km em 29/11)",
-    meta: "Descanso obrigatório para absorver a adaptação muscular e articular.",
-    estrategia: null,
+    titulo: null,
+    nota: null,
+    musculacao: "Costas / Bíceps",
   },
   {
-    diaSemana: "Terça-feira",
+    diaSemana: "Ter",
     dataIso: "2026-12-01",
     dataCurta: "01/12",
     treino: true,
-    selo: "Treino 1 · Foco 3,0 km",
+    selo: "Corrida",
     classeSelo: "foco",
-    titulo: "Próximo treino (Foco: romper os 3,0 km contínuos)",
-    meta: "4,2 a 4,4 km totais, mantendo apenas 1 pausa.",
-    estrategia: "Saia controlado a 6:30–6:35/km (Z2/Z3 baixa) e só permita a única caminhada (~1m30s) depois de passar de 3,00 km contínuos. Depois da pausa, feche mais 1,2–1,3 km correndo.",
+    titulo: "4,2 a 4,4 km · 3 km contínuo",
+    nota: "1 pausa (1m30s) após 3 km @ 6:30/km",
+    musculacao: "Peito / Tríceps",
   },
   {
-    diaSemana: "Quarta",
+    diaSemana: "Qua",
     dataIso: "2026-12-02",
     dataCurta: "02/12",
     treino: false,
     selo: "Descanso",
     classeSelo: "descanso",
-    titulo: "Recuperação ativa / descanso",
-    meta: "Sem corrida (dias alternados para proteger tendões e manter Z2).",
-    estrategia: null,
+    titulo: null,
+    nota: null,
+    musculacao: "Perna / Ombro",
   },
   {
-    diaSemana: "Quinta-feira",
+    diaSemana: "Qui",
     dataIso: "2026-12-03",
     dataCurta: "03/12",
     treino: true,
-    selo: "Treino 2 · Ritmo",
+    selo: "Ritmo",
     classeSelo: "ritmo",
-    titulo: "Treino de ritmo / estímulo de pace (6:05–6:10/km)",
-    meta: "Volume um pouco menor (3,5 km), mas em 2 blocos de 1,75 km com 1m30s de caminhada no meio, buscando pace próximo de 6:10/km.",
-    estrategia: "Isso trabalha a mecânica do pace de 6:00/km sem sobrecarregar o volume.",
+    titulo: "3,5 km · 2x 1,75 km",
+    nota: "Pace 6:05–6:10/km (1m30s pausa)",
+    musculacao: "Costas / Bíceps",
   },
   {
-    diaSemana: "Sexta",
+    diaSemana: "Sex",
     dataIso: "2026-12-04",
     dataCurta: "04/12",
     treino: false,
     selo: "Descanso",
     classeSelo: "descanso",
-    titulo: "Descanso pré-longo",
-    meta: "Sem corrida — preparação para atacar os 3,5 km contínuos no fim de semana.",
-    estrategia: null,
+    titulo: null,
+    nota: null,
+    musculacao: "Peito / Bíceps",
   },
   {
-    diaSemana: "Sábado",
+    diaSemana: "Sáb",
     dataIso: "2026-12-05",
     dataCurta: "05/12",
     treino: true,
-    selo: "Treino 3 · Longo (Opção A)",
+    selo: "Longo (Sáb ou Dom)",
     classeSelo: "longo",
-    titulo: "Treino longo da semana (Ataque aos 3,5 km contínuos)",
-    meta: "4,5 a 4,7 km totais, primeiro bloco contínuo de 3,50 km a 6:30/km, 1 pausa de 1m15s e fechando o último 1,0 km mais forte.",
-    estrategia: "Faça no sábado (05/12) ou no domingo (06/12).",
+    titulo: "4,5 a 4,7 km · 3,5 km contínuo",
+    nota: "1 pausa (1m15s) + 1 km forte",
+    musculacao: "Perna / Ombro (Sáb/Dom)",
   },
   {
-    diaSemana: "Domingo",
+    diaSemana: "Dom",
     dataIso: "2026-12-06",
     dataCurta: "06/12",
     treino: true,
-    selo: "Treino 3 · Longo (Opção B)",
+    selo: "Longo (Sáb ou Dom)",
     classeSelo: "longo",
-    titulo: "Janela alternativa do Longo (05/12 ou 06/12)",
-    meta: "Se correu no sábado: descanso. Se guardou para domingo: 4,5 a 4,7 km totais (bloco contínuo de 3,50 km @ 6:30/km + 1m15s pausa + 1,0 km forte).",
-    estrategia: null,
+    titulo: "4,5 a 4,7 km · 3,5 km contínuo",
+    nota: "Descanso se correu no Sáb",
+    musculacao: "Perna / Ombro (Sáb/Dom)",
   },
 ];
 
@@ -1993,22 +2004,11 @@ function desenharMetaSemanal() {
     card.appendChild(cab);
 
     card.appendChild(criarElemento("span", "dia-meta-selo " + dia.classeSelo, dia.selo));
-    card.appendChild(criarElemento("p", "dia-meta-titulo", dia.titulo));
-
-    if (dia.meta) {
-      const pMeta = criarElemento("p", "dia-meta-bloco");
-      if (dia.treino) {
-        pMeta.appendChild(criarElemento("strong", "", "Meta do treino: "));
-      }
-      pMeta.appendChild(document.createTextNode(dia.meta));
-      card.appendChild(pMeta);
+    if (dia.titulo) {
+      card.appendChild(criarElemento("p", "dia-meta-titulo", dia.titulo));
     }
-
-    if (dia.estrategia) {
-      const pEst = criarElemento("p", "dia-meta-bloco");
-      pEst.appendChild(criarElemento("strong", "", "Estratégia: "));
-      pEst.appendChild(document.createTextNode(dia.estrategia));
-      card.appendChild(pEst);
+    if (dia.nota) {
+      card.appendChild(criarElemento("p", "dia-meta-bloco", dia.nota));
     }
 
     const corridaFeita = corridasPorData.get(dia.dataIso);
@@ -2017,9 +2017,16 @@ function desenharMetaSemanal() {
         criarElemento(
           "div",
           "dia-meta-feito",
-          "✓ Concluído: " + formatarKm(corridaFeita.distancia_total_m) + " km · Pace " + formatarPace(corridaFeita.pace_correndo_min_km) + "/km",
+          "✓ " + formatarKm(corridaFeita.distancia_total_m) + " km (" + formatarPace(corridaFeita.pace_correndo_min_km) + "/km)",
         ),
       );
+    }
+
+    if (dia.musculacao) {
+      const blocoMusc = criarElemento("div", "dia-meta-musculacao");
+      blocoMusc.appendChild(criarElemento("span", "dia-meta-musc-rotulo", "Musculação"));
+      blocoMusc.appendChild(criarElemento("span", "dia-meta-musc-valor", dia.musculacao));
+      card.appendChild(blocoMusc);
     }
 
     grade.appendChild(card);
