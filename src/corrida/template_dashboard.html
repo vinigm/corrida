@@ -395,6 +395,26 @@
     padding: 1px 6px;
     border-radius: 999px;
   }
+  .dia-meta-secao {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-height: 62px;
+  }
+  .dia-meta-secao-rotulo {
+    font-size: 0.625rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--tinta-2);
+    margin: 0;
+  }
+  .dia-meta-divisor {
+    border: 0;
+    border-top: 1px solid var(--grade);
+    margin: 4px 0;
+    width: 100%;
+  }
   .dia-meta-lista-chips {
     display: flex;
     flex-direction: column;
@@ -402,12 +422,10 @@
     flex: 1;
   }
   .dia-meta-vazio {
-    margin: auto 0;
-    text-align: center;
-    font-size: 0.75rem;
-    font-weight: 600;
+    font-size: 0.72rem;
+    font-weight: 500;
     color: var(--tinta-muda);
-    padding: 8px 0;
+    padding: 4px 0;
     user-select: none;
   }
   .chip-treino {
@@ -2182,6 +2200,61 @@ function desenharPaletaMeta() {
   }
 }
 
+function criarChipElemento(diaIso, item) {
+  const selecionado = itemSelecionadoToque && itemSelecionadoToque.idItem === item.id;
+  const chip = criarElemento(
+    "div",
+    "chip-treino " + item.categoria + (selecionado ? " selecionado-toque" : ""),
+  );
+  chip.draggable = true;
+  chip.title = "Arraste para outro dia · Duplo-clique para editar texto";
+
+  chip.addEventListener("dragstart", (ev) => {
+    itemArrastado = { origemDataIso: diaIso, idItem: item.id };
+    chip.classList.add("arrastando");
+    ev.dataTransfer.effectAllowed = "move";
+    ev.dataTransfer.setData("text/plain", item.id);
+  });
+  chip.addEventListener("dragend", () => {
+    chip.classList.remove("arrastando");
+  });
+  chip.addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    if (itemSelecionadoToque && itemSelecionadoToque.idItem === item.id) {
+      itemSelecionadoToque = null;
+    } else if (itemSelecionadoToque) {
+      itemArrastado = itemSelecionadoToque;
+      moverOuAdicionarItemNoDia(diaIso);
+      return;
+    } else {
+      itemSelecionadoToque = { origemDataIso: diaIso, idItem: item.id };
+    }
+    desenharMetaSemanal();
+  });
+  chip.addEventListener("dblclick", (ev) => {
+    ev.stopPropagation();
+    editarTextoChip(diaIso, item.id);
+  });
+
+  const corpo = criarElemento("div", "chip-treino-corpo");
+  corpo.appendChild(criarElemento("span", "chip-treino-titulo", item.titulo));
+  if (item.sub && item.sub !== "Musculação") {
+    corpo.appendChild(criarElemento("span", "chip-treino-sub", item.sub));
+  }
+  chip.appendChild(corpo);
+
+  const btnRem = criarElemento("button", "chip-treino-remover", "×");
+  btnRem.type = "button";
+  btnRem.title = "Remover deste dia";
+  btnRem.addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    removerChipDoDia(diaIso, item.id);
+  });
+  chip.appendChild(btnRem);
+
+  return chip;
+}
+
 function desenharMetaSemanal() {
   desenharPaletaMeta();
   const container = document.getElementById("container-duas-semanas-meta");
@@ -2208,7 +2281,9 @@ function desenharMetaSemanal() {
 
     for (const dia of diasDaSemana) {
       const itensDia = estadoPlanoMeta[dia.dataIso] || [];
-      const temCorrida = itensDia.some((x) => x.categoria === "corrida");
+      const itensCorrida = itensDia.filter((x) => x.categoria === "corrida");
+      const itensMusculacao = itensDia.filter((x) => x.categoria !== "corrida");
+      const temCorrida = itensCorrida.length > 0;
       const ehHoje = dia.dataIso === hojeIso;
 
       const classes = ["card-dia-meta"];
@@ -2251,66 +2326,36 @@ function desenharMetaSemanal() {
       );
       card.appendChild(cab);
 
-      const listaChips = criarElemento("div", "dia-meta-lista-chips");
-      if (itensDia.length === 0) {
-        listaChips.appendChild(criarElemento("div", "dia-meta-vazio", "Descanso"));
+      // Seção 1: Corrida
+      const secaoCorrida = criarElemento("div", "dia-meta-secao");
+      secaoCorrida.appendChild(criarElemento("p", "dia-meta-secao-rotulo", "Corrida:"));
+      const listaCorrida = criarElemento("div", "dia-meta-lista-chips");
+      if (itensCorrida.length === 0) {
+        listaCorrida.appendChild(criarElemento("div", "dia-meta-vazio", "Descanso"));
       } else {
-        for (const item of itensDia) {
-          const selecionado = itemSelecionadoToque && itemSelecionadoToque.idItem === item.id;
-          const chip = criarElemento(
-            "div",
-            "chip-treino " + item.categoria + (selecionado ? " selecionado-toque" : ""),
-          );
-          chip.draggable = true;
-          chip.title = "Arraste para outro dia · Duplo-clique para editar texto";
-
-          chip.addEventListener("dragstart", (ev) => {
-            itemArrastado = { origemDataIso: dia.dataIso, idItem: item.id };
-            chip.classList.add("arrastando");
-            ev.dataTransfer.effectAllowed = "move";
-            ev.dataTransfer.setData("text/plain", item.id);
-          });
-          chip.addEventListener("dragend", () => {
-            chip.classList.remove("arrastando");
-          });
-          chip.addEventListener("click", (ev) => {
-            ev.stopPropagation();
-            if (itemSelecionadoToque && itemSelecionadoToque.idItem === item.id) {
-              itemSelecionadoToque = null;
-            } else if (itemSelecionadoToque) {
-              itemArrastado = itemSelecionadoToque;
-              moverOuAdicionarItemNoDia(dia.dataIso);
-              return;
-            } else {
-              itemSelecionadoToque = { origemDataIso: dia.dataIso, idItem: item.id };
-            }
-            desenharMetaSemanal();
-          });
-          chip.addEventListener("dblclick", (ev) => {
-            ev.stopPropagation();
-            editarTextoChip(dia.dataIso, item.id);
-          });
-
-          const corpo = criarElemento("div", "chip-treino-corpo");
-          corpo.appendChild(criarElemento("span", "chip-treino-titulo", item.titulo));
-          if (item.sub) {
-            corpo.appendChild(criarElemento("span", "chip-treino-sub", item.sub));
-          }
-          chip.appendChild(corpo);
-
-          const btnRem = criarElemento("button", "chip-treino-remover", "×");
-          btnRem.type = "button";
-          btnRem.title = "Remover deste dia";
-          btnRem.addEventListener("click", (ev) => {
-            ev.stopPropagation();
-            removerChipDoDia(dia.dataIso, item.id);
-          });
-          chip.appendChild(btnRem);
-
-          listaChips.appendChild(chip);
+        for (const item of itensCorrida) {
+          listaCorrida.appendChild(criarChipElemento(dia.dataIso, item));
         }
       }
-      card.appendChild(listaChips);
+      secaoCorrida.appendChild(listaCorrida);
+      card.appendChild(secaoCorrida);
+
+      // Divisor horizontal
+      card.appendChild(criarElemento("hr", "dia-meta-divisor"));
+
+      // Seção 2: Musculação
+      const secaoMusc = criarElemento("div", "dia-meta-secao");
+      secaoMusc.appendChild(criarElemento("p", "dia-meta-secao-rotulo", "Musculação:"));
+      const listaMusc = criarElemento("div", "dia-meta-lista-chips");
+      if (itensMusculacao.length === 0) {
+        listaMusc.appendChild(criarElemento("div", "dia-meta-vazio", "Descanso"));
+      } else {
+        for (const item of itensMusculacao) {
+          listaMusc.appendChild(criarChipElemento(dia.dataIso, item));
+        }
+      }
+      secaoMusc.appendChild(listaMusc);
+      card.appendChild(secaoMusc);
 
       const corridaFeita = corridasPorData.get(dia.dataIso);
       if (corridaFeita) {
