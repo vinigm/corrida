@@ -432,11 +432,138 @@
     gap: 12px;
   }
 
+  /* ---------- Calendário mensal (estilo macOS Calendar do print) ---------- */
+  .cartao-calendario {
+    padding: 18px 20px;
+  }
+  .cal-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .cal-titulo {
+    font-size: 1.375rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--tinta);
+  }
+  .cal-controles {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .cal-btn {
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    background: var(--pagina);
+    color: var(--tinta);
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+    padding: 4px 10px;
+    cursor: pointer;
+    line-height: 1.3;
+  }
+  .cal-btn:hover {
+    background: var(--grade);
+  }
+  .cal-cabecalho-dias {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    border-bottom: 1px solid var(--grade);
+    padding-bottom: 6px;
+  }
+  .cal-nome-dia {
+    text-align: right;
+    padding-right: 8px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--tinta-2);
+  }
+  .cal-grade {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    border-left: 1px solid var(--grade);
+  }
+  .cal-celula {
+    min-height: 86px;
+    border-right: 1px solid var(--grade);
+    border-bottom: 1px solid var(--grade);
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: var(--superficie);
+  }
+  .cal-celula.fora-mes {
+    background: var(--pagina);
+  }
+  .cal-celula.fora-mes .cal-numero-dia {
+    color: var(--tinta-muda);
+  }
+  .cal-dia-topo {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  .cal-numero-dia {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--tinta);
+    padding: 2px 5px;
+    border-radius: 999px;
+    line-height: 1.2;
+  }
+  .cal-numero-dia.hoje {
+    background: #eb3b3b;
+    color: #ffffff;
+    font-weight: 700;
+    min-width: 24px;
+    text-align: center;
+  }
+  .cal-evento-corrida {
+    background: var(--pilula-positiva-fundo);
+    color: var(--pilula-positiva-tinta);
+    border-left: 3px solid var(--serie-3);
+    border-radius: 4px;
+    padding: 4px 6px;
+    font-size: 0.75rem;
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+  }
+  .cal-evento-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px;
+  }
+  .cal-evento-km {
+    font-weight: 700;
+    font-size: 0.8125rem;
+  }
+  .cal-evento-hora {
+    font-size: 0.6875rem;
+    opacity: 0.85;
+  }
+  .cal-evento-detalhe {
+    font-size: 0.6875rem;
+    opacity: 0.9;
+    margin-top: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   footer { color: var(--tinta-2); font-size: 0.8125rem; margin-top: 16px; }
 
   @media (max-width: 800px) {
     .grade-big-numbers { grid-template-columns: minmax(0, 1fr); }
     .grade-dupla-zonas { grid-template-columns: minmax(0, 1fr); }
+    .cal-celula { min-height: 68px; padding: 4px; }
+    .cal-evento-hora, .cal-evento-detalhe { display: none; }
+    .cal-evento-km { font-size: 0.72rem; }
     .painel-ciclo { padding: 16px; }
     .card-big-valor { font-size: 2rem; }
     .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -475,6 +602,27 @@
     </section>
 
     <section class="grade-graficos">
+      <article class="cartao cartao-calendario" aria-label="Calendário de corridas">
+        <div class="cal-topo">
+          <h2 class="cal-titulo" id="cal-titulo"></h2>
+          <div class="cal-controles">
+            <button type="button" class="cal-btn" id="cal-anterior" aria-label="Mês anterior">&lsaquo;</button>
+            <button type="button" class="cal-btn" id="cal-hoje">Hoje</button>
+            <button type="button" class="cal-btn" id="cal-proximo" aria-label="Próximo mês">&rsaquo;</button>
+          </div>
+        </div>
+        <div class="cal-cabecalho-dias">
+          <div class="cal-nome-dia">dom.</div>
+          <div class="cal-nome-dia">seg.</div>
+          <div class="cal-nome-dia">ter.</div>
+          <div class="cal-nome-dia">qua.</div>
+          <div class="cal-nome-dia">qui.</div>
+          <div class="cal-nome-dia">sex.</div>
+          <div class="cal-nome-dia">sáb.</div>
+        </div>
+        <div class="cal-grade" id="cal-grade"></div>
+      </article>
+
       <article class="cartao cartao-grafico">
         <h2>Distância por dia de corrida no ciclo e evolução (%)</h2>
         <div class="legenda" id="legenda-ciclo-barras"></div>
@@ -1548,6 +1696,7 @@ function desenharCicloAtual() {
     ],
   }));
 
+  desenharCalendarioCiclo();
   desenharGraficoCicloBarras(corridasCiclo);
   desenharGraficoCicloPace(corridasCiclo);
   desenharGraficoCicloFc(corridasCiclo);
@@ -1555,6 +1704,132 @@ function desenharCicloAtual() {
   desenharGraficosZonasCiclo(corridasCiclo);
   desenharGraficoRaioXKm(corridasCiclo);
 }
+
+const MESES_EXTENSO = [
+  "janeiro", "fevereiro", "março", "abril", "maio", "junho",
+  "julho", "agosto", "setembro", "outubro", "novembro", "dezembro",
+];
+
+let calAnoAtual = null;
+let calMesAtual = null; // 0 a 11
+
+function obterDataHojeReferencia() {
+  const isoGerado = (DADOS.gerado_em || "2026-11-30").slice(0, 10);
+  const hojeNav = new Date();
+  const anoNav = hojeNav.getFullYear();
+  const mesNav = String(hojeNav.getMonth() + 1).padStart(2, "0");
+  const diaNav = String(hojeNav.getDate()).padStart(2, "0");
+  const isoNav = anoNav + "-" + mesNav + "-" + diaNav;
+  return isoNav >= isoGerado ? isoNav : isoGerado;
+}
+
+function inicializarMesCalendario() {
+  if (calAnoAtual !== null && calMesAtual !== null) return;
+  const refIso = obterDataHojeReferencia();
+  const partes = refIso.split("-").map(Number);
+  calAnoAtual = partes[0];
+  calMesAtual = partes[1] - 1;
+}
+
+function formatarDataIsoLocal(d) {
+  const ano = d.getFullYear();
+  const mes = String(d.getMonth() + 1).padStart(2, "0");
+  const dia = String(d.getDate()).padStart(2, "0");
+  return ano + "-" + mes + "-" + dia;
+}
+
+function desenharCalendarioCiclo() {
+  inicializarMesCalendario();
+  const titulo = document.getElementById("cal-titulo");
+  titulo.textContent = MESES_EXTENSO[calMesAtual] + " de " + calAnoAtual;
+
+  const grade = document.getElementById("cal-grade");
+  grade.textContent = "";
+
+  const hojeIso = obterDataHojeReferencia();
+  const porData = new Map();
+  for (const c of DADOS.corridas) {
+    const lista = porData.get(c.data_local) || [];
+    lista.push(c);
+    porData.set(c.data_local, lista);
+  }
+
+  // Primeiro dia do mês selecionado e início da grade no domingo daquela semana
+  const primeiroDoMes = new Date(calAnoAtual, calMesAtual, 1, 12, 0, 0);
+  const deslocamentoDom = primeiroDoMes.getDay(); // 0 = dom .. 6 = sáb
+  const inicioGrade = new Date(calAnoAtual, calMesAtual, 1 - deslocamentoDom, 12, 0, 0);
+
+  // 5 semanas (35 dias) ou 6 semanas (42 dias) para cobrir o mês inteiro + começo do próximo
+  const ultimoDoMes = new Date(calAnoAtual, calMesAtual + 1, 0, 12, 0, 0);
+  const totalDiasMes = ultimoDoMes.getDate();
+  const totalCelulas = (deslocamentoDom + totalDiasMes > 35) ? 42 : 35;
+
+  for (let i = 0; i < totalCelulas; i++) {
+    const dataCel = new Date(inicioGrade.getFullYear(), inicioGrade.getMonth(), inicioGrade.getDate() + i, 12, 0, 0);
+    const isoCel = formatarDataIsoLocal(dataCel);
+    const ehMesAtual = dataCel.getMonth() === calMesAtual;
+    const ehHoje = isoCel === hojeIso;
+
+    const celula = criarElemento("div", "cal-celula" + (ehMesAtual ? "" : " fora-mes"));
+    const topo = criarElemento("div", "cal-dia-topo");
+
+    let rotuloDia = String(dataCel.getDate());
+    if (dataCel.getDate() === 1 && !ehHoje) {
+      rotuloDia = "1 de " + MESES[dataCel.getMonth()] + ".";
+    }
+    const spanDia = criarElemento("span", "cal-numero-dia" + (ehHoje ? " hoje" : ""), rotuloDia);
+    topo.appendChild(spanDia);
+    celula.appendChild(topo);
+
+    const corridasDia = porData.get(isoCel) || [];
+    for (const c of corridasDia) {
+      const cardEvento = criarElemento("div", "cal-evento-corrida");
+      const linhaTopo = criarElemento("div", "cal-evento-topo");
+      linhaTopo.appendChild(criarElemento("span", "cal-evento-km", formatarKm(c.distancia_total_m) + " km"));
+      const hora = c.data_hora_local ? c.data_hora_local.slice(11, 16) : "";
+      if (hora) {
+        linhaTopo.appendChild(criarElemento("span", "cal-evento-hora", hora));
+      }
+      cardEvento.appendChild(linhaTopo);
+
+      const detalhePartes = [];
+      if (c.pace_correndo_min_km) detalhePartes.push(formatarPace(c.pace_correndo_min_km) + "/km");
+      if (c.maior_trecho_continuo_m) detalhePartes.push("trecho " + formatarKm(c.maior_trecho_continuo_m) + " km");
+      if (detalhePartes.length) {
+        cardEvento.appendChild(criarElemento("div", "cal-evento-detalhe", detalhePartes.join(" · ")));
+      }
+      celula.appendChild(cardEvento);
+    }
+
+    grade.appendChild(celula);
+  }
+}
+
+document.getElementById("cal-anterior").addEventListener("click", () => {
+  inicializarMesCalendario();
+  calMesAtual -= 1;
+  if (calMesAtual < 0) {
+    calMesAtual = 11;
+    calAnoAtual -= 1;
+  }
+  desenharCalendarioCiclo();
+});
+
+document.getElementById("cal-proximo").addEventListener("click", () => {
+  inicializarMesCalendario();
+  calMesAtual += 1;
+  if (calMesAtual > 11) {
+    calMesAtual = 0;
+    calAnoAtual += 1;
+  }
+  desenharCalendarioCiclo();
+});
+
+document.getElementById("cal-hoje").addEventListener("click", () => {
+  calAnoAtual = null;
+  calMesAtual = null;
+  desenharCalendarioCiclo();
+});
 
 function desenharGraficoRaioXKm(corridasCiclo) {
   desenharLegenda("legenda-raiox-km", [
