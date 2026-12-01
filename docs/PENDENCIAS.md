@@ -36,6 +36,8 @@ Retrato do sistema: [`ESTADO.md`](ESTADO.md). Status: ✅ resolvido · ⏳ em ab
 
 ## Registro cronológico
 
+- **01/12/2026**
+  - ✅ Corrida de 01/12/2026 ingerida: 4,31 km, trecho contínuo 3,03 km (recorde do ciclo), 0% em Z4/Z5. Total: 29 corridas, 93,01 km.
 - **29/11/2026**
   - ✅ Corrida de 29/11/2026 ingerida: 4,11 km, trecho contínuo 2,72 km (melhor dos últimos 90 dias), 2% em Z4/Z5. Total: 28 corridas, 88,70 km.
   - ✅ Status do treino virou "leve": semana com 19% em Z4/Z5.
