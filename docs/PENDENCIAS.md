@@ -36,6 +36,8 @@ Retrato do sistema: [`ESTADO.md`](ESTADO.md). Status: ✅ resolvido · ⏳ em ab
 
 ## Registro cronológico
 
+- **03/12/2026**
+  - ✅ Corrida de 03/12/2026 ingerida: 4,23 km SEM PARAR (1 trecho rwd_run, 85% da meta), 32% em Z4/Z5 → status "atenção". Total: 30 corridas, 97,25 km.
 - **01/12/2026**
   - ✅ Corrida de 01/12/2026 ingerida: 4,31 km, trecho contínuo 3,03 km (recorde do ciclo), 0% em Z4/Z5. Total: 29 corridas, 93,01 km.
 - **29/11/2026**
