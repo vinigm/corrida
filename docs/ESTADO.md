@@ -43,20 +43,20 @@ Atualizado em 25/11/2026 · Fila viva: [`PENDENCIAS.md`](PENDENCIAS.md) · Índi
   - **Não filtra:** forma atual, barras de meta, "sem correr há" e corridas em 30 dias, que são indicadores do momento.
   - O volume semanal de 2025 começa na semana da 1ª corrida (05/05), não em janeiro.
 
-## Números-âncora (07/12/2026, após a corrida de 06/12)
+## Números-âncora (08/12/2026, após a corrida do dia)
 
-- **31 corridas** (30 rua + 1 esteira), de **11/05/2025** a **06/12/2026**.
+- **32 corridas** (31 rua + 1 esteira), de **11/05/2025** a **08/12/2026**.
   - 2025: **12** corridas, **38,76 km**.
-  - 2026: **19** corridas, **62,51 km**.
-- **101,27 km** no total, dos quais **93,21 km** correndo.
-- **290 segmentos** rwd; **84 semanas** (até a de 07/12, em andamento), das quais **66 sem corrida**.
+  - 2026: **20** corridas, **67,57 km**.
+- **106,33 km** no total, dos quais **98,26 km** correndo.
+- **293 segmentos** rwd; **84 semanas** (até a de 07/12, em andamento), das quais **65 sem corrida**.
 - **Recorde de trecho contínuo:** **5,52 km** em 18/05/2025.
-- **Forma atual (90 dias):** **4,23 km** (03/12/2026), o que dá **85%** da meta de 5 km.
+- **Forma atual (90 dias):** **5,05 km** (08/12/2026): **meta 1 (5 km sem parar) batida**; a barra do painel trava em 100% e mostra "faltam 0 km". Meta 10 km: **50%**.
 - **Certificação adversarial** sobre as 23 primeiras corridas:
   - recálculo independente com outro parser (`fitdecode`);
   - 1 divergência (velocidade zero entrando na eficiência), corrigida;
   - re-certificado: **APROVADO**.
-- **As 8 corridas novas** (21, 23, 25, 26 e 29/11, 01, 03 e 06/12/2026) passaram pelo mesmo código certificado.
+- **As 9 corridas novas** (21, 23, 25, 26 e 29/11, 01, 03, 06 e 08/12/2026) passaram pelo mesmo código certificado.
   - Spot-check contra a API: soma rwd e nº de segmentos batem com os `splitSummaries`.
 
 ## O que PREVÊ mas não faz

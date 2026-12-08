@@ -36,6 +36,8 @@ Retrato do sistema: [`ESTADO.md`](ESTADO.md). Status: ✅ resolvido · ⏳ em ab
 
 ## Registro cronológico
 
+- **08/12/2026**
+  - ✅ **Meta 1 batida:** 5,05 km sem parar (1 trecho rwd_run) a 6:25/km, FC média 136, 0% em Z4/Z5. Falta a parte de pace (~6:00/km). Total: 32 corridas, 106,33 km.
 - **07/12/2026**
   - ✅ Corrida de 06/12/2026 ingerida: 4,02 km, trecho contínuo 3,03 km, 8% em Z4/Z5 → status "leve". Total: 31 corridas, 101,27 km.
 - **03/12/2026**
